@@ -13,6 +13,7 @@
 #include "cmake-build-debug/Calculator_autogen/include/ui_calculator.h"
 
 double calcVal = 0.0;
+double memVal = 0.0;
 bool divTrigger = false;
 bool multTrigger = false;
 bool addTrigger = false;
@@ -35,6 +36,11 @@ Calculator::Calculator(QWidget *parent) : QMainWindow(parent), ui(new Ui::Calcul
     connect(ui->Divide, SIGNAL(clicked()), this, SLOT(MathButtonPressed()));
     connect(ui->Equal, SIGNAL(clicked()), this, SLOT(EqualPressed()));
     connect(ui->ChangeSign, SIGNAL(clicked()), this, SLOT(ChangeNumberSignPressed()));
+    connect(ui->MemAdd, SIGNAL(clicked()), this, SLOT(AddMemPressed()));
+    connect(ui->MemSub, SIGNAL(clicked()), this, SLOT(SubMemPressed()));
+    connect(ui->MemGet, SIGNAL(clicked()), this, SLOT(GetMemPressed()));
+    connect(ui->Clear, SIGNAL(clicked()), this, SLOT(ClearPressed()));
+
 }
 
 Calculator::~Calculator() {
@@ -106,4 +112,26 @@ void Calculator::ChangeNumberSignPressed() {
         double dblDisplayValSign = -1 * dblDisplayVal;
         ui->Display->setText(QString::number(dblDisplayValSign));
     }
+}
+
+void Calculator::AddMemPressed() {
+    QString displayVal = ui->Display->text();
+    double dblDisplayVal = displayVal.toDouble();
+    memVal += dblDisplayVal;
+}
+
+void Calculator::SubMemPressed() {
+    QString displayVal = ui->Display->text();
+    double dblDisplayVal = displayVal.toDouble();
+    memVal -= dblDisplayVal;
+}
+
+void Calculator::GetMemPressed() {
+    double dblDisplayValSign = memVal;
+    ui->Display->setText(QString::number(dblDisplayValSign));
+}
+
+void Calculator::ClearPressed() {
+    calcVal = 0.0;
+    ui->Display->setText("0");
 }

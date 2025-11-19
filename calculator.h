@@ -31,6 +31,11 @@ private slots:
     void MathButtonPressed();
     void EqualPressed();
     void ChangeNumberSignPressed();
+    void AddMemPressed();
+    void SubMemPressed();
+    void GetMemPressed();
+    void ClearPressed();
+
 };
 
 

@@ -308,7 +308,7 @@ QPushButton:pressed{
      </widget>
     </item>
     <item row="2" column="4">
-     <widget class="QPushButton" name="MemClear">
+     <widget class="QPushButton" name="MemSub">
       <property name="sizePolicy">
        <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
         <horstretch>0</horstretch>
